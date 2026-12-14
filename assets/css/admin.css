@@ -1,0 +1,1669 @@
+/**
+ * CodeCaste Role and Menu Access Control - Admin Styles (v2 redesign)
+ * Modern, responsive, accessible. Follows the user's WP admin color scheme.
+ *
+ * @package CodeCaste\RoleAccessManager
+ */
+
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+:root,
+.durmac-wrap {
+	--cc-primary: #0e1217;
+	--cc-primary-dark: #000;
+	--cc-primary-soft: #f0fbd2;
+	--cc-text: #161a20;
+	--cc-muted: #667085;
+	--cc-border: #e6e3d8;
+	--cc-border-strong: #d8d5c9;
+	--cc-bg: #fff;
+	--cc-bg-soft: #faf9f5;
+	--cc-ok: #0b8f5f;
+	--cc-ok-bg: #e2f6ec;
+	--cc-ok-border: #b7e7d0;
+	--cc-bad: #d0343b;
+	--cc-bad-bg: #fde7e7;
+	--cc-bad-border: #f6c3c6;
+	--cc-warn: #a8620a;
+	--cc-warn-bg: #fdf0d6;
+	--cc-warn-border: #f1d27a;
+	--cc-radius: 16px;
+	--cc-radius-sm: 10px;
+	--cc-shadow: 0 8px 24px -12px rgba(14, 18, 23, .18), 0 1px 2px rgba(14, 18, 23, .05);
+	--cc-shadow-lg: 0 30px 60px -24px rgba(14, 18, 23, .35);
+}
+
+.durmac-wrap {
+	max-width: 1320px;
+	margin: 20px 20px 48px 2px;
+	color: var(--cc-text);
+	font-size: 14px;
+	line-height: 1.5;
+	box-sizing: border-box;
+}
+.durmac-wrap *,
+.durmac-wrap *::before,
+.durmac-wrap *::after { box-sizing: border-box; }
+
+.durmac-wrap h1, .durmac-wrap h2, .durmac-wrap h3, .durmac-wrap h4 { color: var(--cc-text); letter-spacing: -.01em; }
+.durmac-wrap .description { color: var(--cc-muted); }
+.durmac-wrap a { color: var(--cc-primary); }
+.durmac-wrap code {
+	background: var(--cc-bg-soft);
+	border: 1px solid var(--cc-border);
+	color: #3c434a;
+	padding: 1px 6px;
+	border-radius: 6px;
+	font-size: 11.5px;
+	word-break: break-all;
+}
+
+/* Focus visibility */
+.durmac-wrap :focus-visible {
+	outline: 2px solid var(--cc-primary);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+/* ==========================================================================
+   Buttons & form controls (polish WP defaults)
+   ========================================================================== */
+.durmac-wrap .button,
+.durmac-wrap .button-primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 36px;
+	padding: 0 14px;
+	border-radius: var(--cc-radius-sm);
+	font-weight: 500;
+	line-height: 1.2;
+	transition: background .15s, border-color .15s, box-shadow .15s, transform .05s;
+}
+.durmac-wrap .button:not(.button-primary) {
+	background: #fff;
+	border-color: var(--cc-border-strong);
+	color: var(--cc-text);
+}
+.durmac-wrap .button:not(.button-primary):hover { background: var(--cc-bg-soft); border-color: #a7aaad; color: var(--cc-text); }
+.durmac-wrap .button-primary {
+	background: var(--cc-primary);
+	border-color: var(--cc-primary);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+}
+.durmac-wrap .button-primary:hover { background: var(--cc-primary-dark); border-color: var(--cc-primary-dark); }
+.durmac-wrap .button:active { transform: translateY(1px); }
+.durmac-wrap .button-small { min-height: 30px; padding: 0 10px; font-size: 12px; }
+.durmac-wrap .button-large { min-height: 42px; padding: 0 20px; font-size: 14px; }
+.durmac-wrap .button .dashicons,
+.durmac-wrap .button-primary .dashicons { font-size: 16px; width: 16px; height: 16px; margin: 0; line-height: 1; }
+.durmac-wrap .button-link-delete { color: var(--cc-bad) !important; border-color: var(--cc-bad-border) !important; background: #fff !important; }
+.durmac-wrap .button-link-delete:hover { background: var(--cc-bad-bg) !important; border-color: var(--cc-bad) !important; }
+
+.durmac-wrap input[type="text"],
+.durmac-wrap input[type="search"],
+.durmac-wrap input[type="email"],
+.durmac-wrap textarea,
+.durmac-wrap select {
+	border: 1px solid var(--cc-border-strong);
+	border-radius: var(--cc-radius-sm);
+	min-height: 38px;
+	padding: 4px 12px;
+	background-color: #fff;
+	color: var(--cc-text);
+	box-shadow: none;
+	max-width: 100%;
+	transition: border-color .15s, box-shadow .15s;
+}
+.durmac-wrap select { padding-right: 32px; }
+.durmac-wrap textarea { padding: 8px 12px; }
+.durmac-wrap input:focus,
+.durmac-wrap textarea:focus,
+.durmac-wrap select:focus {
+	border-color: var(--cc-primary);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--cc-primary) 20%, transparent);
+	outline: none;
+}
+.durmac-wrap input[type="checkbox"],
+.durmac-wrap input[type="radio"] { min-height: 0; margin-top: 0; }
+.durmac-wrap .regular-text { width: 100%; max-width: 420px; }
+.durmac-wrap .large-text { width: 100%; max-width: 640px; }
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+
+/* Notice isolation & styling: keep notices outside internal cards & hero widgets */
+/* Notices from WordPress or other plugins sit above the console, in their own default style. */
+.durmac-wrap > .notice,
+.durmac-wrap > div.updated,
+.durmac-wrap > div.error {
+	margin: 16px 0 12px 0;
+}
+
+/* Prevent accidental nested notices inside cards from blowing up layout */
+.durmac-card .notice {
+	margin: 10px 0 !important;
+	border-radius: 6px !important;
+}
+
+/* ==========================================================================
+   Section headings & hero
+   ========================================================================== */
+.durmac-section-header { margin-bottom: 18px; }
+.durmac-section-header h2 { margin: 0 0 4px; font-size: 22px; font-weight: 650; }
+.durmac-section-header p { margin: 0; font-size: 14px; color: var(--cc-muted); max-width: 70ch; }
+
+/* ==========================================================================
+   Cards
+   ========================================================================== */
+.durmac-card {
+	background: var(--cc-bg);
+	border: 1px solid var(--cc-border);
+	border-radius: var(--cc-radius);
+	padding: 24px;
+	margin-bottom: 20px;
+	box-shadow: var(--cc-shadow);
+}
+.durmac-card > h3:first-child,
+.durmac-card > h4:first-child { margin-top: 0; }
+.durmac-card h3 { font-size: 16px; margin: 0 0 6px; }
+.durmac-card h4 { font-size: 14px; margin: 0 0 12px; }
+.durmac-card > .description { margin: 0 0 16px; }
+
+.durmac-divider { border: 0; border-top: 1px solid var(--cc-border); margin: 28px 0; }
+
+.durmac-info-box { background: var(--cc-primary-soft); border-color: color-mix(in srgb, var(--cc-primary) 25%, #fff); }
+.durmac-info-box ul { margin: 12px 0 0; padding-left: 18px; list-style: disc; }
+.durmac-info-box li { margin-bottom: 10px; }
+
+/* Stat cards */
+
+.durmac-card-header-flex {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin-bottom: 18px;
+}
+.durmac-card-header-flex > div:first-child { flex: 1 1 320px; min-width: 0; }
+.durmac-card-header-flex h3 { margin: 0 0 4px; }
+.durmac-card-header-flex p { margin: 0; }
+.durmac-table-filter { flex: 0 1 280px; min-width: 200px; }
+.durmac-table-filter input[type="search"] {
+	width: 100%;
+	max-width: none;
+	padding-left: 36px;
+	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23787c82' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center;
+}
+
+.durmac-list-toolbar { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+
+/* ==========================================================================
+   Pills & badges
+   ========================================================================== */
+.durmac-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 10px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+	border-radius: 999px;
+	white-space: nowrap;
+}
+.durmac-pill-custom { background: var(--cc-primary-soft); color: var(--cc-primary-dark); }
+.durmac-pill-core { background: #eef0f2; color: #50575e; }
+
+.durmac-badge-primary {
+	display: inline-block;
+	background: var(--cc-primary);
+	color: #fff;
+	font-size: 10px;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: 999px;
+	margin-left: 6px;
+	vertical-align: middle;
+}
+
+/* ==========================================================================
+   Tables (desktop)
+   ========================================================================== */
+.durmac-table,
+.durmac-roles-table,
+.durmac-permissions-table {
+	width: 100%;
+	border: 1px solid var(--cc-border);
+	border-radius: var(--cc-radius-sm);
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: hidden;
+	box-shadow: none;
+	background: #fff;
+}
+.durmac-table th,
+.durmac-roles-table th,
+.durmac-permissions-table th {
+	padding: 12px 14px;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+	color: var(--cc-muted);
+	text-align: left;
+	background: var(--cc-bg-soft);
+	border-bottom: 1px solid var(--cc-border);
+	vertical-align: top;
+}
+.durmac-table td,
+.durmac-roles-table td,
+.durmac-permissions-table td {
+	padding: 12px 14px;
+	vertical-align: middle;
+	border-bottom: 1px solid #f0f1f3;
+	background: #fff;
+}
+.durmac-table tbody tr:last-child td,
+.durmac-roles-table tbody tr:last-child td,
+.durmac-permissions-table tbody tr:last-child td { border-bottom: 0; }
+.durmac-table tbody tr:hover td,
+.durmac-roles-table tbody tr:hover td,
+.durmac-permissions-table tbody tr:hover td { background: #fafbfc; }
+.durmac-row-selected td { background: var(--cc-primary-soft) !important; }
+
+.durmac-roles-table td a { font-weight: 600; text-decoration: none; }
+.durmac-roles-table td a:hover { text-decoration: underline; }
+.durmac-role-desc { max-width: 320px; color: #50575e; }
+.durmac-row-actions { white-space: nowrap; }
+.durmac-row-actions .button { margin-right: 4px; }
+
+.durmac-target-cell { min-width: 180px; }
+.durmac-target-cell strong { font-size: 13.5px; color: var(--cc-text); }
+.durmac-target-cell code { margin-top: 3px; display: inline-block; }
+
+/* Permission selects */
+.durmac-perm-select {
+	width: 100%;
+	min-width: 104px;
+	max-width: 165px;
+	min-height: 34px !important;
+	font-size: 12.5px;
+	font-weight: 500;
+	padding: 2px 28px 2px 10px !important;
+	border-radius: 999px !important;
+	background-color: #fff;
+}
+.durmac-perm-select.allow { background-color: var(--cc-ok-bg); border-color: var(--cc-ok-border); color: #0b5d24; font-weight: 600; }
+.durmac-perm-select.deny { background-color: var(--cc-bad-bg); border-color: var(--cc-bad-border); color: #8c1e1e; font-weight: 600; }
+
+/* Keep wide permission tables usable when the admin content area is narrow. */
+.durmac-table-scroll {
+	width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+/* Permission selects are converted to checkboxes by admin.js. Hide the
+ * server-rendered select during the short enhancement window to prevent a
+ * dropdown flash during page refresh. */
+.durmac-js .durmac-perm-select { visibility: hidden; }
+
+.durmac-plugin-perm-toggle { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.durmac-col-check-label { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font-weight: 600; text-align: center; }
+.durmac-permissions-table thead th.durmac-plugin-col-th,
+.durmac-permissions-table tbody td:nth-child(n+2) {
+	text-align: center;
+	vertical-align: middle;
+}
+.durmac-permissions-table thead th.durmac-plugin-col-th {
+	vertical-align: top;
+}
+.durmac-plugin-perm-checkbox, .durmac-plugin-col-toggle, .durmac-perm-col-toggle, .durmac-perm-checkbox, .durmac-plugin-row-toggle {
+	-webkit-appearance: none;
+	appearance: none;
+	position: relative;
+	width: 24px;
+	height: 24px;
+	margin: 0 !important;
+	border: 2px solid #c9cdd8;
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(14, 18, 23, .06);
+	cursor: pointer;
+	transition: background .15s ease, border-color .15s ease, transform .1s ease;
+}
+.durmac-plugin-perm-checkbox:hover, .durmac-plugin-col-toggle:hover, .durmac-perm-col-toggle:hover, .durmac-perm-checkbox:hover, .durmac-plugin-row-toggle:hover { border-color: #4169e1; transform: translateY(-1px); }
+.durmac-plugin-perm-checkbox:checked, .durmac-plugin-col-toggle:checked, .durmac-perm-col-toggle:checked, .durmac-perm-checkbox:checked { background: #fff; border-color: #4169e1; }
+.durmac-plugin-perm-checkbox:checked::after, .durmac-plugin-col-toggle:checked::after, .durmac-perm-col-toggle:checked::after, .durmac-perm-checkbox:checked::after {
+	content: "";
+	position: absolute;
+	left: 8px;
+	top: 4px;
+	width: 6px;
+	height: 11px;
+	border: solid #4169e1;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+}
+.durmac-plugin-perm-checkbox:indeterminate, .durmac-plugin-col-toggle:indeterminate, .durmac-perm-checkbox:indeterminate { background: #fff; border-color: #4169e1; }
+.durmac-plugin-perm-checkbox:indeterminate::after, .durmac-plugin-col-toggle:indeterminate::after, .durmac-perm-checkbox:indeterminate::after { display: none; }
+
+.durmac-plugin-bulk-actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: -4px 0 16px;
+	padding: 10px 12px;
+	border: 1px solid var(--cc-border);
+	border-radius: var(--cc-radius-sm);
+	background: var(--cc-bg-soft);
+}
+.durmac-plugin-bulk-actions strong { margin-right: 4px; font-size: 12px; }
+.durmac-plugin-bulk-actions .durmac-bulk-plugin-action.is-active { background: #4169e1; border-color: #4169e1; color: #fff; box-shadow: 0 0 0 2px rgba(65, 105, 225, .16); }
+.durmac-plugin-bulk-actions .durmac-bulk-plugin-action.is-active.is-deny { background: #d34a52; border-color: #d34a52; box-shadow: 0 0 0 2px rgba(211, 74, 82, .14); }
+
+/* Keep permission boxes visually consistent across browser focus states. */
+#durmac-app .durmac-plugin-perm-checkbox,
+#durmac-app .durmac-plugin-col-toggle,
+#durmac-app .durmac-perm-col-toggle,
+#durmac-app .durmac-perm-checkbox,
+#durmac-app .durmac-plugin-row-toggle {
+	-webkit-appearance: none !important;
+	appearance: none !important;
+	width: 24px !important;
+	height: 24px !important;
+	min-width: 24px !important;
+	min-height: 24px !important;
+	border: 2px solid #4169e1 !important;
+	background: #fff !important;
+	box-shadow: none !important;
+}
+#durmac-app .durmac-plugin-perm-checkbox:focus,
+#durmac-app .durmac-plugin-col-toggle:focus,
+#durmac-app .durmac-perm-col-toggle:focus,
+#durmac-app .durmac-perm-checkbox:focus,
+#durmac-app .durmac-plugin-row-toggle:focus {
+	outline: 2px solid rgba(65, 105, 225, .28) !important;
+	outline-offset: 2px;
+}
+#durmac-app .durmac-plugin-row-toggle-label { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-right: 7px; vertical-align: middle; cursor: pointer; }
+
+#durmac-app .durmac-plugin-row-toggle {
+	-webkit-appearance: none !important;
+	appearance: none !important;
+	position: relative !important;
+	width: 24px !important;
+	height: 24px !important;
+	min-width: 24px !important;
+	min-height: 24px !important;
+	border: 2px solid #4169e1 !important;
+	border-radius: 6px !important;
+	background: #fff !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+}
+#durmac-app .durmac-plugin-row-toggle::before { content: none !important; display: none !important; }
+#durmac-app .durmac-plugin-row-toggle:checked { background: #fff !important; border-color: #4169e1 !important; }
+#durmac-app .durmac-plugin-row-toggle:checked::after {
+	content: "" !important;
+	display: block !important;
+	position: absolute;
+	left: 8px;
+	top: 4px;
+	width: 6px;
+	height: 11px;
+	margin: 0;
+	border: solid #4169e1;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+}
+#durmac-app .durmac-perm-row-toggle {
+	-webkit-appearance: none !important;
+	appearance: none !important;
+	position: relative !important;
+	width: 24px !important;
+	height: 24px !important;
+	min-width: 24px !important;
+	min-height: 24px !important;
+	border: 2px solid #4169e1 !important;
+	border-radius: 6px !important;
+	background: #fff !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	cursor: pointer;
+}
+#durmac-app .durmac-perm-row-toggle::before { content: none !important; display: none !important; }
+#durmac-app .durmac-perm-row-toggle:checked::after {
+	content: "" !important;
+	display: block !important;
+	position: absolute;
+	left: 7px;
+	top: 3px;
+	width: 6px;
+	height: 11px;
+	box-sizing: border-box;
+	border: solid #4169e1;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+	transform-origin: center center;
+}
+#durmac-app .durmac-plugin-perm-checkbox::before,
+#durmac-app .durmac-plugin-perm-checkbox::after,
+#durmac-app .durmac-plugin-col-toggle::before,
+#durmac-app .durmac-plugin-col-toggle::after,
+#durmac-app .durmac-perm-checkbox::before,
+#durmac-app .durmac-perm-checkbox::after { box-sizing: border-box; }
+#durmac-app .durmac-plugin-perm-checkbox::before,
+#durmac-app .durmac-plugin-col-toggle::before,
+#durmac-app .durmac-perm-checkbox::before,
+#durmac-app .durmac-plugin-row-toggle::before { content: none !important; display: none !important; }
+#durmac-app .durmac-plugin-perm-checkbox:disabled,
+#durmac-app .durmac-plugin-col-toggle:disabled,
+#durmac-app .durmac-perm-checkbox:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Menu tree */
+.durmac-parent-menu-row td { background: #fafbfc; font-weight: 500; }
+.durmac-child-menu-row td { background: #fff; }
+.durmac-child-cell { padding-left: 34px !important; }
+.durmac-tree-branch { color: #a7aaad; margin-right: 6px; }
+
+.durmac-locked { opacity: .6; pointer-events: none; }
+
+/* ==========================================================================
+   Role editor
+   ========================================================================== */
+.durmac-role-header {
+	background: var(--cc-bg);
+	border: 1px solid var(--cc-border);
+	border-radius: var(--cc-radius);
+	margin-bottom: 20px;
+	box-shadow: var(--cc-shadow);
+	overflow: hidden;
+}
+.durmac-role-title-row {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px 14px;
+	padding: 20px 24px 16px;
+}
+.durmac-role-title-row h2 {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	font-size: 22px;
+	font-weight: 650;
+}
+.durmac-back-btn { gap: 4px; margin-bottom: 16px; }
+
+.durmac-tab-nav {
+	display: flex;
+	gap: 4px;
+	padding: 0 16px;
+	border-top: 1px solid var(--cc-border);
+	background: #fbfcfd;
+	overflow-x: auto;
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+}
+.durmac-tab-nav::-webkit-scrollbar { display: none; }
+.durmac-tab-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	flex: 0 0 auto;
+	background: none;
+	border: none;
+	border-bottom: 3px solid transparent;
+	padding: 13px 14px;
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--cc-muted);
+	cursor: pointer;
+	white-space: nowrap;
+	transition: color .15s, border-color .15s, background .15s;
+}
+.durmac-tab-btn:hover { color: var(--cc-text); background: var(--cc-bg-soft); }
+.durmac-tab-btn.active { color: var(--cc-primary); border-bottom-color: var(--cc-primary); font-weight: 600; }
+.durmac-tab-btn .dashicons { font-size: 17px; width: 17px; height: 17px; }
+
+.durmac-tab-pane { display: none; animation: durmac-fade .2s ease; }
+.durmac-tab-pane.active { display: block; }
+@keyframes durmac-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Forms inside cards */
+.durmac-wrap .form-table { margin: 8px 0 0; width: 100%; }
+.durmac-wrap .form-table th { width: 220px; padding: 18px 20px 18px 0; font-weight: 600; color: var(--cc-text); }
+.durmac-wrap .form-table td { padding: 14px 0; }
+.durmac-wrap .form-table td label { display: inline-block; margin: 3px 0; }
+.durmac-wrap .form-table .description { margin-top: 6px; }
+.durmac-wrap .required { color: var(--cc-bad); }
+.durmac-wrap p.submit { margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.durmac-wrap .notice.inline { margin: 0 0 16px; border-radius: var(--cc-radius-sm); }
+
+/* Sticky save bar */
+.durmac-submit-bar {
+	position: sticky;
+	bottom: 16px;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 20px;
+	padding: 12px 16px;
+	background: rgba(255, 255, 255, .92);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	border: 1px solid var(--cc-border);
+	border-radius: var(--cc-radius);
+	box-shadow: var(--cc-shadow-lg);
+	z-index: 10;
+}
+
+/* Danger zone */
+.durmac-danger-zone { border-color: var(--cc-bad-border); background: linear-gradient(180deg, #fff8f8, #fff); margin-top: 28px; }
+.durmac-danger-zone h3 { color: var(--cc-bad); }
+
+/* Role selector / placeholders / columns */
+.durmac-role-selector-bar { background: #fff; border: 1px solid var(--cc-border); border-radius: var(--cc-radius); padding: 14px 20px; margin-bottom: 20px; }
+.durmac-role-selector-bar select { min-width: 260px; margin-left: 8px; }
+
+.durmac-wrap .widefat { width: 100%; }
+
+/* ==========================================================================
+   Modal
+   ========================================================================== */
+.durmac-modal { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.durmac-modal-overlay { position: absolute; inset: 0; background: rgba(16, 24, 40, .55); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.durmac-modal-content {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 480px;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: var(--cc-shadow-lg);
+	overflow: hidden;
+	animation: durmac-pop .18s ease;
+}
+@keyframes durmac-pop { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: none; } }
+.durmac-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--cc-border); }
+.durmac-modal-header h2 { margin: 0; font-size: 17px; }
+.durmac-modal-close { background: none; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 22px; line-height: 1; color: var(--cc-muted); cursor: pointer; }
+.durmac-modal-close:hover { background: var(--cc-bg-soft); color: var(--cc-text); }
+.durmac-modal-body { padding: 20px 22px; font-size: 14px; line-height: 1.6; }
+.durmac-modal-body p { margin: 0; }
+.durmac-modal-footer { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 22px; background: var(--cc-bg-soft); border-top: 1px solid var(--cc-border); }
+.durmac-modal .button { display: inline-flex; min-height: 36px; padding: 0 16px; border-radius: 8px; }
+
+/* Instant navigation */
+#durmac-app { transition: opacity .15s ease; }
+body.durmac-loading #durmac-app { opacity: .45; pointer-events: none; }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1100px) {
+	.durmac-table-scroll { overflow-x: auto; }
+	.durmac-permissions-table { min-width: 900px; }
+}
+
+/* Tablet & phone: tables become stacked cards (labels added by admin.js) */
+@media (max-width: 782px) {
+	.durmac-wrap { margin: 12px 10px 40px 10px; }
+	.durmac-card { padding: 16px; border-radius: 10px; }
+	.durmac-role-title-row { padding: 16px; }
+	.durmac-role-title-row h2 { font-size: 19px; }
+
+	.durmac-table-filter { flex: 1 1 100%; }
+	.durmac-plugin-bulk-actions { align-items: stretch; }
+	.durmac-plugin-bulk-actions strong { flex-basis: 100%; }
+	.durmac-list-toolbar .button { width: 100%; }
+
+	.durmac-role-selector-bar select { width: 100%; margin: 8px 0 0; min-width: 0; }
+
+	/* Stack tables */
+	.durmac-table-scroll { overflow: visible; }
+	.durmac-table, .durmac-roles-table, .durmac-permissions-table { display: block; border: 0; background: transparent; overflow: visible; }
+	.durmac-table thead, .durmac-roles-table thead, .durmac-permissions-table thead {
+		position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); /* visually hidden, still accessible */
+	}
+	.durmac-table tbody, .durmac-roles-table tbody, .durmac-permissions-table tbody { display: block; }
+	.durmac-table tr, .durmac-roles-table tr, .durmac-permissions-table tr {
+		display: block;
+		margin-bottom: 12px;
+		background: #fff;
+		border: 1px solid var(--cc-border);
+		border-radius: 10px;
+		overflow: hidden;
+		box-shadow: var(--cc-shadow);
+	}
+	.durmac-table td, .durmac-roles-table td, .durmac-permissions-table td {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		width: 100%;
+		padding: 10px 14px;
+		border-bottom: 1px solid #f0f1f3;
+		text-align: right;
+	}
+	.durmac-table td::before, .durmac-roles-table td::before, .durmac-permissions-table td::before {
+		content: attr(data-label);
+		flex: 0 0 38%;
+		max-width: 38%;
+		font-size: 11px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: .04em;
+		color: var(--cc-muted);
+		text-align: left;
+	}
+	.durmac-table td:not([data-label])::before,
+.durmac-roles-table td:not([data-label])::before,
+.durmac-permissions-table td:not([data-label])::before,
+td[data-label=""]::before { display: none; }
+	/* first cell = card title */
+	.durmac-table td:first-child, .durmac-roles-table td:first-child, .durmac-permissions-table td:first-child {
+		display: block;
+		text-align: left;
+		background: var(--cc-bg-soft);
+		font-size: 14px;
+	}
+	.durmac-table td:first-child::before,
+.durmac-roles-table td:first-child::before,
+.durmac-permissions-table td:first-child::before { display: none; }
+	.durmac-table td:last-child, .durmac-roles-table td:last-child, .durmac-permissions-table td:last-child { border-bottom: 0; }
+	.durmac-role-desc { max-width: none; }
+	.durmac-row-actions { flex-wrap: wrap; justify-content: flex-start !important; white-space: normal; }
+	.durmac-row-actions .button { flex: 1 1 auto; }
+
+	/* Permission tables: 2-up grid of labelled selects inside each card */
+	.durmac-permissions-table tr { display: grid; grid-template-columns: 1fr 1fr; }
+	.durmac-permissions-table td { display: block; border-bottom: 0; padding: 10px 14px 12px; text-align: left; }
+	.durmac-permissions-table td::before { display: block; flex: none; max-width: none; margin-bottom: 6px; }
+	.durmac-permissions-table td:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--cc-border); }
+	.durmac-menu-table td:not(:first-child) { grid-column: auto; }
+	.durmac-perm-select { min-width: 0; }
+	.durmac-permissions-table { min-width: 0; }
+	.durmac-child-menu-row { margin-left: 14px; border-left: 3px solid var(--cc-primary); }
+	.durmac-child-cell { padding-left: 14px !important; }
+
+	/* Bulk actions move into a labelled bar above the stacked cards */
+
+	.durmac-wrap .form-table th { width: auto; display: block; padding: 14px 0 4px; }
+	.durmac-wrap .form-table td { display: block; padding: 4px 0 12px; }
+	.durmac-wrap .regular-text, .durmac-wrap .large-text { max-width: none; }
+
+	/* Sticky save bar sits flush to bottom, big tap targets */
+	.durmac-submit-bar { bottom: 0; margin: 20px -10px 0; border-radius: 14px 14px 0 0; padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)); }
+	.durmac-submit-bar .button { flex: 1 1 100%; min-height: 46px; }
+	.durmac-wrap p.submit .button { flex: 1 1 100%; min-height: 44px; }
+	.durmac-wrap .button-large { min-height: 46px; }
+	.durmac-wrap .button, .durmac-wrap input, .durmac-wrap select { min-height: 40px; }
+	.durmac-wrap input[type="checkbox"], .durmac-wrap input[type="radio"] { min-height: 0; }
+
+	/* Modal: bottom sheet */
+	.durmac-modal { align-items: flex-end; padding: 0; }
+	.durmac-modal-content { max-width: none; border-radius: 18px 18px 0 0; }
+	.durmac-modal-footer { flex-direction: column-reverse; }
+	.durmac-modal-footer .button { width: 100%; min-height: 46px; }
+}
+
+@media (max-width: 420px) {
+	/* Let the grid decide: ~144px columns are too cramped for icon + number cards. */
+
+	.durmac-permissions-table tr { grid-template-columns: 1fr; }
+
+}
+
+/* ==========================================================================
+   Per-user restrictions
+   ========================================================================== */
+.durmac-ur-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.durmac-ur-card-head h3 { margin: 0; }
+.durmac-ur-card-head .description { margin: 2px 0 0; }
+.durmac-ur-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: var(--cc-primary-soft);
+	color: var(--cc-primary);
+}
+.durmac-ur-icon .dashicons { font-size: 20px; width: 20px; height: 20px; }
+
+.durmac-ur-search { display: flex; gap: 10px; flex-wrap: wrap; }
+.durmac-ur-search input[type="text"] {
+	flex: 1 1 280px;
+	min-height: 40px;
+	padding: 0 14px;
+	border: 1px solid var(--cc-border-strong);
+	border-radius: 10px;
+	box-shadow: none;
+}
+.durmac-ur-search input[type="text"]:focus { border-color: var(--cc-primary); box-shadow: 0 0 0 3px var(--cc-primary-soft); }
+.durmac-ur-search .button,
+.durmac-ur-actions .button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; border-radius: 10px; }
+.durmac-ur-search .button .dashicons,
+.durmac-ur-actions .button .dashicons { margin: 0; }
+.durmac-ur-error {
+	display: flex; align-items: center; gap: 8px;
+	margin: 14px 0 0; padding: 10px 14px;
+	color: var(--cc-bad); background: var(--cc-bad-bg);
+	border: 1px solid var(--cc-bad-border); border-radius: var(--cc-radius-sm);
+}
+
+.durmac-ur-user { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--cc-border); }
+.durmac-ur-avatar { border-radius: 50%; border: 2px solid var(--cc-border); }
+.durmac-ur-user-info { flex: 1 1 200px; min-width: 0; }
+.durmac-ur-user-info h3 { margin: 0 0 2px; }
+.durmac-ur-user-info .description { margin: 0 0 6px; }
+.durmac-ur-roles { display: flex; gap: 6px; flex-wrap: wrap; }
+.durmac-ur-count {
+	padding: 5px 12px; font-size: 12px; font-weight: 600; border-radius: 999px;
+	color: var(--cc-ok); background: var(--cc-ok-bg);
+}
+.durmac-ur-count.has-restrictions { color: var(--cc-warn); background: var(--cc-warn-bg); }
+
+.durmac-ur-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.durmac-ur-option {
+	display: flex; align-items: center; gap: 14px;
+	padding: 14px 16px; cursor: pointer;
+	background: #fff; border: 1px solid var(--cc-border); border-radius: 12px;
+	transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+.durmac-ur-option:hover { border-color: var(--cc-border-strong); box-shadow: var(--cc-shadow); }
+.durmac-ur-option.is-on { border-color: var(--cc-bad-border); background: var(--cc-bad-bg); }
+.durmac-ur-option-icon {
+	display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+	width: 36px; height: 36px; border-radius: 10px;
+	background: var(--cc-bg-soft); color: var(--cc-muted);
+}
+.durmac-ur-option.is-on .durmac-ur-option-icon { background: #fff; color: var(--cc-bad); }
+.durmac-ur-option-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.durmac-ur-option-text strong { font-size: 14px; }
+.durmac-ur-option-text .description { font-size: 12.5px; line-height: 1.4; }
+
+/* Toggle switch (checkbox stays the real control, so keyboard and forms work as usual) */
+.durmac-switch { position: relative; flex: 0 0 auto; width: 42px; height: 24px; }
+.durmac-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.durmac-switch-track { position: absolute; inset: 0; background: var(--cc-border-strong); border-radius: 999px; transition: background-color .15s ease; }
+.durmac-switch-track::after {
+	content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+	background: #fff; border-radius: 50%; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .15s ease;
+}
+.durmac-switch input:checked + .durmac-switch-track { background: var(--cc-bad); }
+.durmac-switch input:checked + .durmac-switch-track::after { transform: translateX(18px); }
+.durmac-switch input:focus-visible + .durmac-switch-track { outline: 2px solid var(--cc-primary); outline-offset: 2px; }
+
+.durmac-ur-actions { margin-top: 20px; }
+.durmac-ur-clear { margin-top: 14px; }
+.durmac-ur-clear .button-link-delete { display: inline-flex; align-items: center; gap: 4px; }
+
+.durmac-ur-empty { text-align: center; padding: 28px 16px; border: 1px dashed var(--cc-border-strong); border-radius: 12px; background: var(--cc-bg-soft); }
+.durmac-ur-empty .dashicons { font-size: 32px; width: 32px; height: 32px; color: var(--cc-ok); }
+.durmac-ur-empty p { margin: 6px 0 0; color: var(--cc-muted); }
+
+.durmac-ur-cell-user { display: inline-flex; align-items: center; gap: 10px; }
+.durmac-ur-avatar-sm { border-radius: 50%; }
+.durmac-ur-chip {
+	display: inline-block; margin: 2px 4px 2px 0; padding: 2px 10px;
+	font-size: 12px; font-weight: 500; color: var(--cc-bad);
+	background: var(--cc-bad-bg); border: 1px solid var(--cc-bad-border); border-radius: 999px;
+}
+.durmac-ur-cell-action { text-align: right; width: 1%; white-space: nowrap; }
+
+@media (max-width: 782px) {
+	.durmac-ur-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.durmac-wrap *, .durmac-modal-content, .durmac-tab-pane { animation: none !important; transition: none !important; }
+}
+
+/* ==========================================================================
+   "Access Console" skin — dark sidebar, lime accent, ink buttons.
+   Everything below is scoped to #durmac-app and overrides the base rules above.
+   ========================================================================== */
+html.wp-toolbar { background: #ebe9e1; }
+
+#durmac-app {
+	--ink: #0e1217;
+	--ink-line: rgba(255, 255, 255, .08);
+	--paper: #f5f4ef;
+	--card: #fff;
+	--line: #e6e3d8;
+	--line-2: #f0eee6;
+	--text: #161a20;
+	--muted: #667085;
+	--faint: #98a0ac;
+	--lime: #c8f169;
+	--lime-2: #b4e24a;
+	--lime-ink: #1f2f04;
+	--lime-soft: #f0fbd2;
+	--lime-text: #4d6e0a;
+	--info: #3563e9;
+	--info-bg: #e7edfe;
+	--soft: #faf9f5;
+	--hover: #f7f6f1;
+	--chip: #eceae2;
+	--track: #d9d6ca;
+	--bd: #d8d5c9;
+	--bd2: #cfccbf;
+	--bd3: #b9b5a6;
+	--muted2: #4b5260;
+	--r-xl: 22px;
+	--r-lg: 16px;
+	--r-md: 12px;
+	--mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+	--shadow-sm: 0 1px 2px rgba(14, 18, 23, .05);
+
+	max-width: none;
+	margin: 20px 20px 20px 4px;
+	font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+	font-size: 13.5px;
+	color: var(--text);
+	-webkit-font-smoothing: antialiased;
+}
+#durmac-app h1, #durmac-app h2, #durmac-app h3, #durmac-app h4 { color: var(--text); letter-spacing: -0.02em; line-height: 1.2; }
+#durmac-app hr.wp-header-end { display: none; }
+#durmac-app a { color: inherit; }
+#durmac-app :focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+
+/* ---------- shell ---------- */
+#durmac-app .durmac-shell {
+	position: relative;
+	display: grid;
+	grid-template-columns: 252px minmax(0, 1fr);
+	grid-template-rows: auto 1fr;
+	grid-template-areas: "side top" "side body";
+	background: var(--paper);
+	border: 1px solid var(--track);
+	border-radius: var(--r-xl);
+	overflow: hidden;
+	overflow: clip; /* clips to the rounded corners without breaking position: sticky inside */
+	box-shadow: var(--cc-shadow-lg);
+	min-height: max(640px, calc(100vh - 150px));
+}
+
+/* ---------- sidebar ---------- */
+#durmac-app .durmac-side {
+	grid-area: side;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+	padding: 22px 14px 18px;
+	background:
+		radial-gradient(120% 60% at 0% 0%, rgba(200, 241, 105, .16) 0%, rgba(200, 241, 105, 0) 55%),
+		linear-gradient(180deg, var(--ink) 0%, #0a0d12 100%);
+	color: #cdd3dd;
+	overflow: hidden;
+}
+#durmac-app .durmac-side::before {
+	content: "";
+	position: absolute; inset: 0;
+	background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px);
+	background-size: 18px 18px;
+	-webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 60%);
+	mask-image: linear-gradient(180deg, #000 0%, transparent 60%);
+	pointer-events: none;
+}
+#durmac-app .durmac-side > * { position: relative; }
+#durmac-app .durmac-brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px; }
+#durmac-app .durmac-brand-emblem {
+	width: 40px; height: 40px; flex-shrink: 0;
+	display: grid; place-items: center;
+	border-radius: 12px;
+	background: var(--lime); color: var(--lime-ink);
+	box-shadow: 0 8px 22px -6px rgba(200, 241, 105, .55), inset 0 -2px 0 rgba(0, 0, 0, .12);
+}
+#durmac-app .durmac-brand-title { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; color: #fff; line-height: 1.25; }
+
+#durmac-app .durmac-nav { display: flex; flex-direction: column; gap: 3px; }
+#durmac-app .durmac-nav-item {
+	position: relative;
+	display: flex; align-items: center; gap: 11px;
+	padding: 10px 12px;
+	border-radius: 11px;
+	color: #a6afbd;
+	font-size: 13px; font-weight: 500;
+	text-decoration: none;
+	transition: background .15s ease, color .15s ease;
+}
+#durmac-app .durmac-nav-item .dashicons { font-size: 18px; width: 18px; height: 18px; color: #6f7a8c; transition: color .15s ease; }
+#durmac-app .durmac-nav-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#durmac-app .durmac-nav-item:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+#durmac-app .durmac-nav-item:hover .dashicons,
+#durmac-app .durmac-nav-item.is-active .dashicons { color: var(--lime); }
+#durmac-app .durmac-nav-item.is-active { background: rgba(255, 255, 255, .09); color: #fff; font-weight: 600; }
+#durmac-app .durmac-nav-refresh-wrap {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 0;
+	padding-right: 10px;
+	background: #fff;
+	border-radius: 10px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+	position: relative;
+}
+#durmac-app .durmac-nav-refresh-wrap:hover { background: #f3f4f6; }
+#durmac-app .durmac-nav-refresh-form { flex: 1; min-width: 0; margin: 0; }
+#durmac-app .durmac-nav-refresh-btn {
+	width: 100%;
+	background: transparent;
+	border: 0;
+	color: #111827;
+	font-weight: 600;
+	cursor: pointer;
+	text-align: left;
+}
+#durmac-app .durmac-nav-refresh-btn:hover { background: transparent; color: #111827; }
+#durmac-app .durmac-nav-refresh-btn .dashicons { color: #4169e1; }
+#durmac-app .durmac-nav-refresh-btn:hover .dashicons { color: #3156c8; }
+#durmac-app .durmac-nav-info-wrap {
+	position: static; /* tooltip is positioned against the surrounding box, so it never leaves the sidebar */
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	border-radius: 999px;
+	border: 1.5px solid #cbd5e1;
+	background: #f8fafc;
+	color: #334155;
+	font-weight: 800;
+	font-size: 12px;
+	line-height: 1;
+	cursor: help;
+	flex-shrink: 0;
+	transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+#durmac-app .durmac-nav-info-wrap:hover,
+#durmac-app .durmac-nav-info-wrap:focus { background: #4169e1; border-color: #4169e1; color: #fff; outline: none; }
+#durmac-app .durmac-nav-info-tooltip {
+	display: none;
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: calc(100% + 10px);
+	width: auto;
+	max-width: 100%;
+	box-sizing: border-box;
+	padding: 10px 12px;
+	background: #fff;
+	color: #1f2937;
+	border: 1px solid #d1d5db;
+	border-radius: 10px;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.45;
+	box-shadow: 0 14px 30px -8px rgba(0, 0, 0, .35);
+	z-index: 9999;
+	pointer-events: none;
+}
+#durmac-app .durmac-nav-info-tooltip strong { display: block; margin-bottom: 4px; font-size: 12.5px; color: #111827; }
+#durmac-app .durmac-nav-info-wrap:hover .durmac-nav-info-tooltip,
+#durmac-app .durmac-nav-info-wrap:focus .durmac-nav-info-tooltip { display: block; }
+#durmac-app .durmac-side-folder-box {
+	position: relative;
+	margin-top: 10px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, .06);
+	border: 1px solid rgba(255, 255, 255, .1);
+}
+#durmac-app .durmac-side-folder-box.is-disabled { opacity: .55; }
+#durmac-app .durmac-side-folder-form { margin: 0; }
+#durmac-app .durmac-side-folder-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+#durmac-app .durmac-side-folder-title {
+	color: #f3f4f6;
+	font-size: 12.5px;
+	font-weight: 600;
+}
+#durmac-app .durmac-side-folder-switch { width: 38px; height: 22px; }
+#durmac-app .durmac-side-folder-switch .durmac-switch-track { background: rgba(255, 255, 255, .24); }
+#durmac-app .durmac-side-folder-switch .durmac-switch-track::after { width: 16px; height: 16px; }
+#durmac-app .durmac-side-folder-switch input:checked + .durmac-switch-track { background: var(--lime); }
+#durmac-app .durmac-side-folder-switch input:checked + .durmac-switch-track::after { transform: translateX(16px); }
+#durmac-app .durmac-side-folder-switch input:disabled { cursor: not-allowed; }
+#durmac-app .durmac-side-folder-desc {
+	margin: 6px 0 0;
+	font-size: 11px;
+	line-height: 1.35;
+	color: #9ca3af;
+}
+#durmac-app .durmac-nav-item.is-active::before {
+	content: ""; position: absolute; left: -14px; top: 9px; bottom: 9px; width: 4px;
+	border-radius: 0 4px 4px 0; background: var(--lime);
+	box-shadow: 0 0 14px rgba(200, 241, 105, .8);
+}
+#durmac-app .durmac-nav-count { padding: 4px 7px; border-radius: 999px; background: rgba(255, 255, 255, .1); color: #d8dde6; font: 700 10.5px/1 var(--mono); }
+#durmac-app .durmac-nav-item.is-active .durmac-nav-count { background: var(--lime); color: var(--lime-ink); }
+
+#durmac-app .durmac-side-foot { margin-top: auto; padding: 12px 8px 0; border-top: 1px solid var(--ink-line); }
+
+/* ---------- top bar & body ---------- */
+#durmac-app .durmac-topbar {
+	grid-area: top;
+	display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px;
+	padding: 16px 30px;
+	background: rgba(245, 244, 239, .85);
+	-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+	border-bottom: 1px solid var(--line);
+}
+
+#durmac-app .durmac-topbar-title { margin-top: 5px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+#durmac-app .durmac-topbar-actions { display: flex; align-items: center; gap: 10px; }
+#durmac-app .durmac-shell-body { grid-area: body; min-width: 0; padding: 28px 30px 34px; display: flex; flex-direction: column; gap: 22px; }
+#durmac-app .durmac-shell-body > .notice,
+#durmac-app .durmac-shell-body > div.updated,
+#durmac-app .durmac-shell-body > div.error { margin: 0; border-radius: var(--r-md); }
+
+/* ---------- headings ---------- */
+
+#durmac-app .durmac-section-header h2 { font-size: 27px; font-weight: 800; letter-spacing: -0.03em; }
+#durmac-app .durmac-section-header p,
+#durmac-app .description { color: var(--muted); }
+#durmac-app .durmac-shell-body > .durmac-section-header { margin: 0; }
+
+/* ---------- buttons ---------- */
+#durmac-app .button,
+#durmac-app .button-primary,
+#durmac-app .durmac-btn {
+	display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+	min-height: 0; height: auto; margin: 0;
+	padding: 9px 16px;
+	border: 1px solid var(--bd); border-radius: 10px;
+	background: var(--card); color: var(--text);
+	font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.3;
+	text-decoration: none; white-space: nowrap; cursor: pointer;
+	box-shadow: var(--shadow-sm);
+	transition: transform .15s ease, background .15s ease, box-shadow .15s ease, border-color .15s ease, color .15s ease;
+}
+#durmac-app .button:hover, #durmac-app .durmac-btn:hover { background: var(--card); border-color: var(--ink); color: var(--text); }
+#durmac-app .button .dashicons, #durmac-app .durmac-btn .dashicons { font-size: 16px; width: 16px; height: 16px; margin: 0; }
+#durmac-app .button:active { transform: translateY(1px); }
+#durmac-app .button-primary { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 6px 14px -8px rgba(14, 18, 23, .7); }
+#durmac-app .button-primary .dashicons { color: var(--lime); }
+#durmac-app .button-primary:hover, #durmac-app .button-primary:focus { background: #000; border-color: #000; color: #fff; transform: translateY(-1px); }
+
+html.durmac-adv-content #durmac-simple-content { display: none; }
+html.durmac-adv-content #durmac-advanced-content { display: block !important; }
+html.durmac-adv-menus #durmac-simple-menus { display: none; }
+html.durmac-adv-menus #durmac-advanced-menus { display: block !important; }
+#durmac-app .durmac-btn-lime { background: var(--lime); border-color: #b3de49; color: var(--lime-ink); box-shadow: 0 8px 18px -10px rgba(120, 170, 20, .9), inset 0 -2px 0 rgba(0, 0, 0, .08); }
+#durmac-app .durmac-btn-lime .dashicons { color: var(--lime-ink); }
+#durmac-app .durmac-btn-lime:hover, #durmac-app .durmac-btn-lime:focus { background: #d4f67f; border-color: #b3de49; color: var(--lime-ink); transform: translateY(-1px); }
+#durmac-app .button-small { padding: 6px 12px; font-size: 12.5px; }
+#durmac-app .button-large { padding: 11px 20px; }
+#durmac-app .button-link-delete,
+#durmac-app .button.button-link-delete { background: var(--cc-bad-bg); border-color: var(--cc-bad-border); color: var(--cc-bad); box-shadow: none; }
+#durmac-app .button-link-delete:hover { background: #fbd5d7; border-color: var(--cc-bad); color: #a52329; }
+#durmac-app .button[disabled], #durmac-app .button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+/* ---------- form controls ---------- */
+#durmac-app input[type="text"], #durmac-app input[type="search"], #durmac-app input[type="email"],
+#durmac-app input[type="datetime-local"], #durmac-app input[type="number"], #durmac-app textarea, #durmac-app select {
+	min-height: 40px; padding: 8px 13px;
+	border: 1px solid var(--bd); border-radius: 10px;
+	background-color: var(--card); color: var(--text);
+	font-size: 13.5px; box-shadow: var(--shadow-sm);
+	transition: border-color .15s ease, box-shadow .15s ease;
+}
+#durmac-app select { padding-right: 32px; }
+#durmac-app input:focus, #durmac-app textarea:focus, #durmac-app select:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(200, 241, 105, .6); }
+#durmac-app input[type="radio"] { border-color: var(--bd3); }
+#durmac-app input[type="radio"]:checked { background: var(--ink); border-color: var(--ink); }
+#durmac-app input[type="radio"]:checked::before { background: var(--lime); }
+#durmac-app input[type="checkbox"]:not(.durmac-plugin-perm-checkbox):not(.durmac-plugin-col-toggle):not(.durmac-perm-col-toggle):not(.durmac-perm-checkbox) {
+	-webkit-appearance: none;
+	appearance: none;
+	position: relative;
+	width: 20px;
+	height: 20px;
+	min-width: 20px;
+	margin: 0 6px 0 0;
+	vertical-align: middle;
+	border: 2px solid #c9cdd8;
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(14, 18, 23, .06);
+	cursor: pointer;
+	transition: background .15s ease, border-color .15s ease, transform .1s ease;
+}
+#durmac-app .durmac-switch input[type="checkbox"] {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+}
+#durmac-app input[type="checkbox"]:not(.durmac-plugin-perm-checkbox):not(.durmac-plugin-col-toggle):not(.durmac-perm-col-toggle):not(.durmac-perm-checkbox):hover {
+	border-color: #4169e1;
+}
+#durmac-app input[type="checkbox"]:not(.durmac-plugin-perm-checkbox):not(.durmac-plugin-col-toggle):not(.durmac-perm-col-toggle):not(.durmac-perm-checkbox):checked {
+	background: #fff;
+	border-color: #4169e1;
+}
+#durmac-app input[type="checkbox"]:not(.durmac-plugin-perm-checkbox):not(.durmac-plugin-col-toggle):not(.durmac-perm-col-toggle):not(.durmac-perm-checkbox)::before {
+	content: none !important;
+	display: none !important;
+}
+#durmac-app input[type="checkbox"]:not(.durmac-plugin-perm-checkbox):not(.durmac-plugin-col-toggle):not(.durmac-perm-col-toggle):not(.durmac-perm-checkbox):checked::after {
+	content: "";
+	position: absolute;
+	left: 6px;
+	top: 2px;
+	width: 5px;
+	height: 10px;
+	border: solid #4169e1;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+	box-sizing: border-box;
+}
+
+/* Search fields: keep room for the SVG icon (console input padding is more specific) */
+#durmac-app .durmac-table-filter input[type="search"] { padding-left: 36px; }
+#durmac-app .form-table th { font-size: 12.5px; font-weight: 700; color: var(--text); }
+#durmac-app label { color: var(--text); }
+#durmac-app .required { color: var(--cc-bad); }
+
+/* ---------- cards ---------- */
+#durmac-app .durmac-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--cc-shadow); padding: 22px; }
+#durmac-app .durmac-card > h3:first-child, #durmac-app .durmac-card h3 { font-size: 15.5px; font-weight: 700; }
+#durmac-app .durmac-card-header-flex { padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line-2); }
+#durmac-app .durmac-info-box { background: var(--card); border: 1px dashed var(--bd2); border-radius: var(--r-lg); box-shadow: none; }
+#durmac-app .durmac-danger-zone { background: #fffafa; border: 1px solid var(--cc-bad-border); border-radius: var(--r-lg); }
+#durmac-app .durmac-danger-zone h3 { color: var(--cc-bad); }
+
+#durmac-app .durmac-divider { border-color: var(--line-2); }
+
+/* ---------- tables ---------- */
+#durmac-app .durmac-table, #durmac-app .durmac-roles-table, #durmac-app .durmac-permissions-table, #durmac-app .widefat {
+	border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); box-shadow: var(--cc-shadow);
+}
+#durmac-app .widefat { border-collapse: separate; border-spacing: 0; overflow: hidden; }
+#durmac-app .durmac-table th, #durmac-app .durmac-roles-table th, #durmac-app .durmac-permissions-table th, #durmac-app .widefat thead th {
+	padding: 12px 16px; background: var(--soft); border-bottom: 1px solid var(--line);
+	font: 700 10.5px/1.2 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted);
+}
+#durmac-app .durmac-table td, #durmac-app .durmac-roles-table td, #durmac-app .durmac-permissions-table td, #durmac-app .widefat td {
+	padding: 14px 16px; border-bottom: 1px solid var(--line-2); background: transparent;
+}
+#durmac-app .widefat.striped > tbody > :nth-child(odd) { background: transparent; }
+#durmac-app .durmac-table tbody tr:hover td, #durmac-app .durmac-roles-table tbody tr:hover td, #durmac-app .durmac-permissions-table tbody tr:hover td, #durmac-app .widefat tbody tr:hover td { background: var(--hover); }
+#durmac-app .durmac-row-selected td { background: var(--lime-soft) !important; }
+#durmac-app .durmac-target-cell strong { font-size: 13.5px; }
+#durmac-app code { font: 500 11.5px/1.3 var(--mono); color: var(--faint); background: none; padding: 0; }
+#durmac-app .durmac-role-desc { color: var(--muted); }
+#durmac-app .durmac-child-menu-row { border-left: 3px solid var(--lime-2); }
+#durmac-app .durmac-parent-menu-row td { background: var(--soft); }
+
+/* permission selects: allow / deny tones */
+#durmac-app .durmac-perm-select { border-radius: 999px; font-weight: 600; }
+#durmac-app .durmac-perm-select.allow { background-color: var(--cc-ok-bg); border-color: var(--cc-ok-border); color: #086a47; }
+#durmac-app .durmac-perm-select.deny { background-color: var(--cc-bad-bg); border-color: var(--cc-bad-border); color: #a52329; }
+
+/* ---------- pills & badges ---------- */
+#durmac-app .durmac-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font: 700 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+#durmac-app .durmac-pill-core { background: var(--chip); color: var(--muted2); }
+#durmac-app .durmac-pill-custom { background: var(--info-bg); color: var(--info); }
+
+#durmac-app .durmac-badge-primary { background: var(--lime); color: var(--lime-ink); font: 700 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 10px; }
+
+/* ---------- role editor header & tabs ---------- */
+#durmac-app .durmac-role-title-row { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--cc-shadow); }
+#durmac-app .durmac-role-title-row h2 { font-size: 25px; font-weight: 800; letter-spacing: -0.03em; }
+#durmac-app .durmac-back-btn { color: var(--muted); font-weight: 600; border-radius: 8px; }
+#durmac-app .durmac-back-btn:hover { color: var(--text); background: rgba(14, 18, 23, .05); }
+#durmac-app .durmac-tab-nav { display: flex; gap: 2px; border-bottom: 1px solid var(--track); background: none; padding: 0; }
+#durmac-app .durmac-tab-btn { position: relative; padding: 11px 16px; background: none; border: 0; border-radius: 0; color: var(--muted); font-weight: 600; font-size: 13px; box-shadow: none; transition: color .15s ease; }
+#durmac-app .durmac-tab-btn .dashicons { color: var(--faint); }
+#durmac-app .durmac-tab-btn:hover { color: var(--text); background: none; }
+#durmac-app .durmac-tab-btn.active { color: var(--text); background: none; border: 0; }
+#durmac-app .durmac-tab-btn.active .dashicons { color: var(--lime-text); }
+#durmac-app .durmac-tab-btn.active::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--ink); box-shadow: 0 0 0 1px var(--lime) inset; }
+
+/* sticky save bar */
+#durmac-app .durmac-submit-bar { position: sticky; bottom: 16px; z-index: 20; background: var(--ink); color: #fff; border: 0; border-radius: 16px; box-shadow: 0 24px 48px -12px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .08); }
+#durmac-app .durmac-submit-bar .button:not(.button-primary) { background: transparent; color: #c5ccd8; border-color: rgba(255, 255, 255, .15); box-shadow: none; }
+#durmac-app .durmac-submit-bar .button-primary { background: var(--lime); border-color: #b3de49; color: var(--lime-ink); box-shadow: none; }
+#durmac-app .durmac-submit-bar .button-primary .dashicons { color: var(--lime-ink); }
+
+/* Clean floating save bar for the dedicated permission screens. */
+#durmac-app .durmac-submit-bar {
+	background: rgba(255, 255, 255, .96);
+	color: var(--text);
+	border: 1px solid var(--line);
+	box-shadow: 0 12px 28px rgba(14, 18, 23, .16);
+	justify-content: flex-end;
+}
+#durmac-app .durmac-permissions-form .durmac-submit-bar {
+	display: none;
+}
+#durmac-app .durmac-permissions-form .durmac-submit-bar.is-dirty {
+	display: flex;
+	justify-content: center;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	padding: 10px 0 0;
+}
+#durmac-app .durmac-submit-bar .button-primary {
+	background: var(--lime);
+	border-color: #b3de49;
+	color: var(--lime-ink);
+}
+
+/* Quick-start clickable steps & Progressive Disclosure Settings */
+
+#durmac-app .durmac-tier-badge {
+	display: inline-block;
+	padding: 3px 9px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+
+#durmac-app .durmac-tier-advanced {
+	background: #f1f5f9;
+	color: #334155;
+}
+
+#durmac-app .durmac-advanced-panel {
+	padding: 0;
+	overflow: hidden;
+}
+#durmac-app .durmac-advanced-summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 18px 22px;
+	cursor: pointer;
+	list-style: none;
+}
+#durmac-app .durmac-advanced-summary::-webkit-details-marker {
+	display: none;
+}
+#durmac-app .durmac-advanced-summary > div {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+#durmac-app .durmac-advanced-chevron {
+	transition: transform .2s ease;
+	color: var(--muted);
+}
+#durmac-app .durmac-advanced-panel[open] .durmac-advanced-chevron {
+	transform: rotate(180deg);
+}
+#durmac-app .durmac-advanced-body {
+	padding: 0 22px 22px;
+	border-top: 1px solid var(--line);
+}
+#durmac-app .durmac-advanced-block {
+	padding-top: 18px;
+}
+#durmac-app .durmac-advanced-block h4 {
+	margin: 0 0 6px;
+	font-size: 14px;
+}
+
+/* ---------- switch ---------- */
+#durmac-app .durmac-switch-track { background: var(--track); }
+#durmac-app .durmac-switch-track::after { background: #fff; }
+#durmac-app .durmac-switch input:checked + .durmac-switch-track { background: var(--ink); }
+#durmac-app .durmac-switch input:checked + .durmac-switch-track::after { background: var(--lime); }
+
+/* ---------- user restrictions ---------- */
+#durmac-app .durmac-ur-icon { background: var(--lime-soft); color: var(--lime-text); border-radius: 12px; }
+#durmac-app .durmac-ur-search input[type="text"]:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(200, 241, 105, .6); }
+#durmac-app .durmac-ur-option { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); }
+#durmac-app .durmac-ur-option:hover { border-color: var(--bd3); box-shadow: none; }
+#durmac-app .durmac-ur-option-icon { background: var(--lime-soft); color: var(--lime-text); border-radius: 11px; }
+#durmac-app .durmac-ur-option.is-on { background: #fffafa; border-color: var(--cc-bad-border); }
+#durmac-app .durmac-ur-option.is-on .durmac-ur-option-icon { background: var(--cc-bad-bg); color: var(--cc-bad); }
+#durmac-app .durmac-ur-option .durmac-switch input:checked + .durmac-switch-track { background: var(--cc-bad); }
+#durmac-app .durmac-ur-option .durmac-switch input:checked + .durmac-switch-track::after { background: #fff; }
+#durmac-app .durmac-ur-chip { background: var(--cc-bad-bg); border-color: var(--cc-bad-border); color: #a52329; font: 700 10.5px/1 var(--mono); letter-spacing: .04em; padding: 4px 10px; }
+#durmac-app .durmac-ur-count { font: 700 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+#durmac-app .durmac-ur-empty { border: 1px dashed var(--bd2); background: var(--card); }
+#durmac-app .durmac-ur-error { background: #fffafa; }
+
+/* ---------- notices ---------- */
+#durmac-app .durmac-shell .notice, #durmac-app .durmac-shell div.updated, #durmac-app .durmac-shell div.error { border-radius: var(--r-md); border: 1px solid var(--line); border-left-width: 4px; box-shadow: none; font-weight: 600; }
+#durmac-app .durmac-shell .notice-success { background: var(--cc-ok-bg); border-color: var(--cc-ok-border); color: #086a47; }
+#durmac-app .durmac-shell .notice-error { background: var(--cc-bad-bg); border-color: var(--cc-bad-border); color: #a52329; }
+#durmac-app .durmac-shell .notice-warning { background: var(--cc-warn-bg); border-color: var(--cc-warn-border); color: var(--cc-warn); }
+
+/* ---------- modals ---------- */
+#durmac-app .durmac-modal-overlay { background: rgba(10, 13, 18, .62); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+#durmac-app .durmac-modal-content { border-radius: 20px; box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .55); }
+#durmac-app .durmac-modal-header { border-bottom: 0; }
+#durmac-app .durmac-modal-header h2 { font-size: 17px; font-weight: 800; }
+#durmac-app .durmac-modal-footer { background: var(--soft); border-top: 1px solid var(--line); }
+#durmac-app .durmac-modal-close:hover { background: var(--hover); color: var(--text); }
+
+/* ---------- loading state ---------- */
+body.durmac-loading #durmac-app .durmac-shell-body { opacity: .55; pointer-events: none; transition: opacity .15s ease; }
+body.durmac-loading #durmac-app .durmac-shell::after {
+	content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 50;
+	background: linear-gradient(90deg, transparent, var(--lime), transparent);
+	background-size: 40% 100%; animation: durmac-progress .9s linear infinite;
+}
+@keyframes durmac-progress { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 960px) {
+	#durmac-app { margin: 14px 12px 30px 2px; }
+	#durmac-app .durmac-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-template-areas: "side" "top" "body"; min-height: 0; }
+	#durmac-app .durmac-side { gap: 12px; padding: 16px 14px 12px; }
+	#durmac-app .durmac-side { overflow: visible; z-index: 20; }
+	#durmac-app .durmac-side::before { display: none; }
+	#durmac-app .durmac-side-foot { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin-top: 0; padding: 12px 0 0; }
+	#durmac-app .durmac-nav-refresh-wrap { flex: 1 1 200px; }
+	#durmac-app .durmac-side-folder-box { flex: 1 1 240px; margin-top: 0; }
+	#durmac-app .durmac-nav-info-tooltip { bottom: auto; top: calc(100% + 10px); }
+	#durmac-app .durmac-nav { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 4px; scrollbar-width: none; }
+	#durmac-app .durmac-nav::-webkit-scrollbar { display: none; }
+	#durmac-app .durmac-nav-item { flex-shrink: 0; padding: 9px 13px; border-radius: 999px; background: rgba(255, 255, 255, .05); }
+	#durmac-app .durmac-nav-item.is-active::before { display: none; }
+	#durmac-app .durmac-nav-item.is-active { background: var(--lime); color: var(--lime-ink); }
+	#durmac-app .durmac-nav-item.is-active .dashicons { color: var(--lime-ink); }
+	#durmac-app .durmac-nav-item.is-active .durmac-nav-count { background: var(--ink); color: var(--lime); }
+	#durmac-app .durmac-topbar { padding: 14px 18px; }
+	#durmac-app .durmac-shell-body { padding: 20px 16px 28px; }
+	#durmac-app .durmac-section-header h2 { font-size: 23px; }
+}
+@media (max-width: 600px) {
+	#durmac-app .durmac-btn-text { display: none; }
+
+}
+
+/* how it works */
+
+@media (prefers-reduced-motion: reduce) {
+	#durmac-app *, #durmac-app *::before, #durmac-app *::after { animation: none !important; transition: none !important; }
+}
+
+/* ==========================================================================
+   Responsive hardening — small screens & edge cases
+   ========================================================================== */
+
+/* Top bar actions may wrap under the title on narrow screens */
+#durmac-app .durmac-topbar-actions { flex-wrap: wrap; }
+
+@media (max-width: 782px) {
+	#durmac-app .durmac-shell-body { padding: 16px 12px 24px; }
+	#durmac-app .durmac-card { padding: 16px; }
+	#durmac-app .durmac-card-header-flex { flex-direction: column; align-items: stretch; gap: 12px; }
+	#durmac-app .durmac-card-header-flex > div:first-child { flex-basis: auto; }
+	#durmac-app .durmac-table-filter { flex: 1 1 100%; min-width: 0; }
+
+	/* Long unbroken values (emails, logins, slugs) must not overflow cards */
+	#durmac-app .durmac-table td,
+#durmac-app .durmac-roles-table td,
+#durmac-app .durmac-permissions-table td,
+#durmac-app .durmac-ur-option-text .description { overflow-wrap: break-word; }
+
+	/* Inline forms inside stacked table cells (table row actions) */
+	#durmac-app .durmac-table td form {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+		width: 100%;
+	}
+	#durmac-app .durmac-table td form select { flex: 1 1 130px; min-width: 0; width: auto; }
+	#durmac-app .durmac-table td form .button { flex: 1 1 auto; }
+
+	/* Restriction option rows: let the toggle drop below on very narrow cards */
+	#durmac-app .durmac-ur-option { flex-wrap: wrap; }
+	#durmac-app .durmac-ur-option .durmac-switch { margin-left: auto; }
+
+	/* Hero + headings scale down */
+
+	#durmac-app .durmac-section-header h2,
+	#durmac-app .durmac-role-title-row h2 { font-size: 20px; }
+
+	/* Modal bottom sheet already handled above; keep footer buttons full-width */
+	#durmac-app .durmac-modal-footer .button { width: 100%; }
+}
+
+@media (max-width: 480px) {
+
+	#durmac-app .durmac-topbar { padding: 12px 14px; }
+	#durmac-app .durmac-shell-body { padding: 14px 10px 20px; }
+}
+
+/* Role choices shown before opening a dedicated permission screen. */
+#durmac-app .durmac-role-picker { margin-top: 20px; }
+#durmac-app .durmac-role-picker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+#durmac-app .durmac-role-picker-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); text-decoration: none; transition: background .15s ease, border-color .15s ease, transform .15s ease; }
+#durmac-app .durmac-role-picker-option:hover { border-color: var(--lime-2); background: var(--hover); color: var(--text); transform: translateY(-1px); }
+#durmac-app .durmac-role-picker-name { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+#durmac-app .durmac-role-picker-name strong { overflow-wrap: anywhere; }
+#durmac-app .durmac-role-picker-meta { display: flex; flex-shrink: 0; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+#durmac-app .durmac-role-picker-users { white-space: nowrap; }
+#durmac-app .durmac-role-picker-option > .dashicons { color: var(--faint); }
+
+@media (max-width: 480px) {
+	#durmac-app .durmac-role-picker-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Spacing, visibility and emphasis helpers (replacing former inline styles). */
+#durmac-app .durmac-mt-8  { margin-top: 8px; }
+#durmac-app .durmac-mt-10 { margin-top: 10px; }
+#durmac-app .durmac-mt-16 { margin-top: 16px; }
+
+#durmac-app .durmac-mb-14 { margin-bottom: 14px; }
+
+#durmac-app .durmac-desc-gap { display: block; margin: 4px 0 8px; }
+#durmac-app .durmac-reassign-box { display: none; margin-top: 15px; padding: 12px; background: #fff8e5; border-left: 4px solid #dba617; }
+#durmac-app .durmac-details-link { cursor: pointer; font-size: 12.5px; color: #475569; }
+#durmac-app .durmac-btn-danger { background: #d63638; border-color: #d63638; color: #fff; }
+#durmac-app .durmac-btn-danger:hover,
+#durmac-app .durmac-btn-danger:focus { background: #b32d2e; border-color: #b32d2e; color: #fff; }
+
+/* Roles page description shown under the top bar title */
+.durmac-topbar-desc { margin: 4px 0 0; font-size: 12px; line-height: 1.5; opacity: .75; font-weight: 400; }
+
+/* User restrictions: identity line, auto-save status */
+.durmac-ur-user-info .durmac-ur-identity { font-weight: 600; }
+.durmac-ur-user .durmac-back-btn { margin: 0 0 0 auto; order: 3; }
+.durmac-ur-actions { min-height: 20px; }
+.durmac-ur-status { font-size: 12px; font-weight: 600; color: var(--cc-muted, #5f6b7a); }
+.durmac-ur-status.is-error { color: #b32d2e; }
+
+/* Role editor: back button on the right, assigned user emails */
+.durmac-role-title-row .durmac-back-btn { margin: 0 0 0 auto; }
+.durmac-assigned-users { margin: 6px 0 0; padding: 0; list-style: none; }
+.durmac-assigned-users li { margin: 0 0 4px; font-size: 13px; }
+
+/* Back buttons: pinned to the far right, arrow points right */
+#durmac-app .durmac-role-title-row .durmac-back-btn,
+#durmac-app .durmac-ur-user .durmac-back-btn { margin: 0 0 0 auto !important; }
+#durmac-app .durmac-role-title-row { width: 100%; box-sizing: border-box; }
+#durmac-app .durmac-topbar-desc { margin: 6px 0 0; max-width: 720px; font-size: 12.5px; line-height: 1.5; color: var(--muted, #5f6b7a); opacity: 1; }
+
+/* ==========================================================================
+   Checkboxes: match the plugin palette (ink + lime) instead of default blue
+   ========================================================================== */
+#durmac-app .durmac-plugin-perm-checkbox,
+#durmac-app .durmac-plugin-col-toggle,
+#durmac-app .durmac-perm-col-toggle,
+#durmac-app .durmac-perm-checkbox,
+#durmac-app .durmac-plugin-row-toggle,
+#durmac-app input[type="checkbox"]:not(.durmac-switch input) {
+	border-color: var(--bd2) !important;
+	border-radius: 7px !important;
+	background: #fff !important;
+	transition: background .15s ease, border-color .15s ease, box-shadow .15s ease !important;
+}
+#durmac-app .durmac-plugin-perm-checkbox:hover,
+#durmac-app .durmac-plugin-col-toggle:hover,
+#durmac-app .durmac-perm-col-toggle:hover,
+#durmac-app .durmac-perm-checkbox:hover,
+#durmac-app .durmac-plugin-row-toggle:hover,
+#durmac-app input[type="checkbox"]:not(.durmac-switch input):hover {
+	border-color: var(--ink) !important;
+	transform: none;
+}
+#durmac-app .durmac-plugin-perm-checkbox:checked,
+#durmac-app .durmac-plugin-col-toggle:checked,
+#durmac-app .durmac-perm-col-toggle:checked,
+#durmac-app .durmac-perm-checkbox:checked,
+#durmac-app .durmac-plugin-row-toggle:checked,
+#durmac-app .durmac-plugin-perm-checkbox:indeterminate,
+#durmac-app .durmac-plugin-col-toggle:indeterminate,
+#durmac-app .durmac-perm-col-toggle:indeterminate,
+#durmac-app .durmac-perm-checkbox:indeterminate,
+#durmac-app .durmac-plugin-row-toggle:indeterminate,
+#durmac-app input[type="checkbox"]:not(.durmac-switch input):checked,
+#durmac-app input[type="checkbox"]:not(.durmac-switch input):indeterminate {
+	background: var(--ink) !important;
+	border-color: var(--ink) !important;
+}
+#durmac-app .durmac-plugin-perm-checkbox:checked::after,
+#durmac-app .durmac-plugin-col-toggle:checked::after,
+#durmac-app .durmac-perm-col-toggle:checked::after,
+#durmac-app .durmac-perm-checkbox:checked::after,
+#durmac-app .durmac-plugin-row-toggle:checked::after,
+#durmac-app input[type="checkbox"]:not(.durmac-switch input):checked::after {
+	border-color: var(--lime) !important;
+}
+/* Mixed ("some selected") state: same tick as the checked state. */
+#durmac-app .durmac-plugin-perm-checkbox:indeterminate::after,
+#durmac-app .durmac-plugin-col-toggle:indeterminate::after,
+#durmac-app .durmac-perm-col-toggle:indeterminate::after,
+#durmac-app .durmac-perm-checkbox:indeterminate::after,
+#durmac-app .durmac-plugin-row-toggle:indeterminate::after,
+#durmac-app input[type="checkbox"]:not(.durmac-switch input):indeterminate::after {
+	content: "" !important;
+	display: block !important;
+	position: absolute !important;
+	left: 8px !important;
+	top: 4px !important;
+	width: 6px !important;
+	height: 11px !important;
+	border: solid var(--lime) !important;
+	border-width: 0 2px 2px 0 !important;
+	transform: rotate(45deg) !important;
+}
+#durmac-app .durmac-plugin-perm-checkbox:focus-visible,
+#durmac-app .durmac-plugin-col-toggle:focus-visible,
+#durmac-app .durmac-perm-col-toggle:focus-visible,
+#durmac-app .durmac-perm-checkbox:focus-visible,
+#durmac-app .durmac-plugin-row-toggle:focus-visible,
+#durmac-app input[type="checkbox"]:not(.durmac-switch input):focus-visible {
+	outline: 2px solid var(--lime-2) !important;
+	outline-offset: 2px;
+}
+
+/* Row label: checkbox on the left, name and version stacked beside it */
+#durmac-app .durmac-target-inner { display: flex; align-items: flex-start; gap: 10px; }
+#durmac-app .durmac-target-inner .durmac-plugin-row-toggle-label { margin: 0; flex: 0 0 auto; }
+#durmac-app .durmac-target-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 2px; }
+#durmac-app .durmac-target-text br { display: none; }
+#durmac-app .durmac-target-text small { display: block; }
+
+/* Column "select all" boxes in table headers: one box, one tick, no extra ring. */
+#durmac-app .durmac-col-check-label { display: inline-flex; align-items: center; gap: 6px; }
+#durmac-app .durmac-col-check-label input.durmac-perm-col-toggle,
+#durmac-app .durmac-col-check-label input.durmac-plugin-col-toggle {
+	outline: none !important;
+	box-shadow: none !important;
+	background: #fff !important;
+	border: 2px solid var(--bd2) !important;
+}
+#durmac-app .durmac-col-check-label input.durmac-perm-col-toggle:checked,
+#durmac-app .durmac-col-check-label input.durmac-plugin-col-toggle:checked,
+#durmac-app .durmac-col-check-label input.durmac-perm-col-toggle:indeterminate,
+#durmac-app .durmac-col-check-label input.durmac-plugin-col-toggle:indeterminate {
+	background: var(--ink) !important;
+	border-color: var(--ink) !important;
+}
+#durmac-app .durmac-col-check-label input::before { content: none !important; display: none !important; }
+
+/* Role editor: title, tabs and the active tab's content live in ONE card */
+#durmac-app .durmac-role-shell {
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: var(--r-lg);
+	box-shadow: var(--cc-shadow);
+	margin-bottom: 22px;
+}
+#durmac-app .durmac-role-shell .durmac-role-header {
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	margin: 0;
+	overflow: visible;
+}
+#durmac-app .durmac-role-shell .durmac-tab-nav {
+	background: transparent;
+	border-top: 0;
+	border-bottom: 1px solid var(--line);
+	padding: 0 24px;
+}
+#durmac-app .durmac-role-shell .durmac-tab-pane .durmac-card {
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	margin: 0;
+	padding: 24px;
+}
+#durmac-app .durmac-role-shell .durmac-tab-pane .durmac-card + .durmac-card { border-top: 1px solid var(--line); }
+#durmac-app .durmac-role-shell .durmac-submit-bar {
+	margin: 0 16px 16px;
+	bottom: 12px;
+}
+
+/* Role editor spacing */
+#durmac-app .durmac-role-shell .durmac-role-title-row { padding: 26px 28px 22px; }
+#durmac-app .durmac-role-shell .durmac-tab-nav { padding: 6px 24px 0; gap: 8px; }
+#durmac-app .durmac-role-shell .durmac-tab-btn { padding: 14px 16px; }
+#durmac-app .durmac-role-shell .durmac-tab-pane .durmac-card { padding: 28px; }
+
+/* Info (i) marks with a short explanation */
+.durmac-info { position: relative; display: inline-flex; align-items: center; vertical-align: middle; margin-left: 6px; cursor: help; color: var(--muted, #667085); outline: none; }
+.durmac-info .dashicons { width: 18px; height: 18px; font-size: 18px; }
+.durmac-info:hover, .durmac-info:focus { color: var(--ink, #0e1217); }
+.durmac-info-tip {
+	display: none; position: absolute; left: -8px; top: calc(100% + 8px); z-index: 30;
+	width: 300px; max-width: 70vw; padding: 10px 12px;
+	background: var(--ink, #0e1217); color: #fff; border-radius: 10px;
+	font-size: 12px; font-weight: 400; line-height: 1.5; letter-spacing: 0; text-transform: none;
+	box-shadow: 0 8px 24px rgba(14, 18, 23, .25);
+}
+.durmac-info:hover .durmac-info-tip, .durmac-info:focus .durmac-info-tip { display: block; }
+
+.durmac-info-tip .durmac-tip-line { display: block; margin-bottom: 6px; }
+.durmac-info-tip .durmac-tip-item { display: block; position: relative; padding-left: 14px; margin-top: 4px; }
+.durmac-info-tip .durmac-tip-item::before { content: "•"; position: absolute; left: 2px; }
+.durmac-info-tip .durmac-tip-item strong { font-weight: 700; }
+.durmac-info-tip .durmac-tip-end { margin: 8px 0 0; }

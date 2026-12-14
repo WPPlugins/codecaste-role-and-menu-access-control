@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<ruleset name="codecaste-role-and-menu-access-control">
+	<description>Coding standards for CodeCaste Role and Menu Access Control.</description>
+
+	<!-- The tests/ directory is a standalone CLI harness: it intentionally
+	     defines WordPress function stubs (get_option, add_action, ...),
+	     processes $_POST/$_GET to simulate requests, and is never loaded by
+	     WordPress at runtime. WordPress VIP/Plugin Review sniffs do not
+	     apply to it. -->
+	<exclude-pattern>tests/*</exclude-pattern>
+	<exclude-pattern>*/tests/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="parallel" value="8"/>
+	<arg value="sp"/>
+
+	<rule ref="WordPress">
+		<!-- Plugin slug prefix used across the codebase. -->
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="durmac"/>
+				<element value="codecaste"/>
+				<element value="DURMAC"/>
+				<element value="CodeCaste"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- readme.txt is a WordPress.org directory file, not PHP. -->
+	<exclude-pattern>readme.txt</exclude-pattern>
+	<exclude-pattern>*/readme.txt</exclude-pattern>
+</ruleset>
